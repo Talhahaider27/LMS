@@ -1,0 +1,247 @@
+import Link from 'next/link';
+import Image from 'next/image';
+import { Star, BookOpen, Clock, User } from 'lucide-react';
+import Button from '../common/Button';
+
+const courses = [
+    {
+        id: 1,
+        title: 'Complete Web Design Course',
+        category: 'Design',
+        rating: 4.8,
+        reviews: 120,
+        lessons: 25,
+        duration: '10h 30m',
+        students: '20+',
+        instructor: 'Jane Doe',
+        price: '$49.99',
+    },
+    {
+        id: 2,
+        title: 'Full Stack Web Development',
+        category: 'Development',
+        rating: 4.9,
+        reviews: 250,
+        lessons: 40,
+        duration: '20h 15m',
+        students: '50+',
+        instructor: 'John Smith',
+        price: '$89.99',
+    },
+    {
+        id: 3,
+        title: 'Digital Marketing Masterclass',
+        category: 'Marketing',
+        rating: 4.7,
+        reviews: 80,
+        lessons: 15,
+        duration: '8h 45m',
+        students: '15+',
+        instructor: 'Emily White',
+        price: '$39.99',
+    },
+    {
+        id: 4,
+        title: 'Python for Data Science',
+        category: 'Data Science',
+        rating: 4.9,
+        reviews: 180,
+        lessons: 30,
+        duration: '15h 00m',
+        students: '30+',
+        instructor: 'Michael Brown',
+        price: '$69.99',
+    },
+    {
+        id: 5,
+        title: 'Python for Data Science',
+        category: 'Data Science',
+        rating: 4.9,
+        reviews: 180,
+        lessons: 30,
+        duration: '15h 00m',
+        students: '30+',
+        instructor: 'Michael Brown',
+        price: '$69.99',
+    },
+    {
+        id: 6,
+        title: 'Python for Data Science',
+        category: 'Data Science',
+        rating: 4.9,
+        reviews: 180,
+        lessons: 30,
+        duration: '15h 00m',
+        students: '30+',
+        instructor: 'Michael Brown',
+        price: '$69.99',
+    },
+];
+
+const Courses = () => {
+    // Helper to render stars based on rating
+    const renderStars = (rating) => {
+        const stars = [];
+        const fullStars = Math.floor(rating);
+        const hasHalfStar = rating % 1 !== 0;
+
+        for (let i = 0; i < 5; i++) {
+            if (i < fullStars) {
+                stars.push(<Star key={i} size={14} fill="#f5a623" color="#f5a623" />);
+            } else if (i === fullStars && hasHalfStar) {
+                // For simplicity in this iteration, we'll just use a full star or empty, 
+                // but ideally we'd have a half-star icon. 
+                // Given lucide-react might not have HalfStar easily accessible without custom SVG, 
+                // we will stick to filled/unfilled logic or just show 5 stars with count.
+                // However, the request asked to "show stars as per rating".
+                // Let's just show 5 stars but fill them based on rating roughly.
+                // Actually, let's just show the count of stars equal to the integer rating for now to match "utne stars show karwao jitni rating he".
+                // Wait, "utne stars show karwao jitni rating he" means if rating is 4, show 4 stars.
+                // Let's do that.
+            }
+        }
+        // Re-reading: "utne stars show karwao jitni rating he" -> Show number of stars equal to rating.
+        // If rating is 4.8, usually we show 5 stars with partial fill. 
+        // But if the user means "count of star icons", I will render `Math.round(rating)` stars.
+        // Let's stick to standard 5 stars but fill them.
+        // Actually, looking at the image, it shows 5 stars always, some filled some not? 
+        // The user said "neche sirf 1 star bna hua arha he or aage rating likhi hui he jab ke utne stars show karwao jitni rating he".
+        // Currently my code has 1 star icon and then text.
+        // So I need to render 5 stars.
+
+        return (
+            <div className="flex">
+                {[...Array(5)].map((_, i) => (
+                    <Star
+                        key={i}
+                        size={14}
+                        fill={i < Math.round(rating) ? "#FF5349" : "none"}
+                        color={i < Math.round(rating) ? "#FF5349" : "#e5e7eb"}
+                        className="mr-0.5"
+                    />
+                ))}
+            </div>
+        );
+    };
+
+    return (
+        <section className="py-28 relative overflow-hidden">
+            <div className="absolute inset-0 -z-10">
+                <Image
+                    src="/assets/images/coursesSectionBackground.png"
+                    alt="Courses Background"
+                    fill
+                    className="object-cover"
+                    quality={100}
+                />
+            </div>
+
+            <div className="container mx-auto px-4">
+                {/* Header Section */}
+                <div className="flex flex-col md:flex-row justify-between items-center mb-12">
+                    <div className="text-left max-w-2xl">
+
+                        <span className="inline-block py-2 px-6 rounded-md bg-[#E9E2FF] text-[#191919] text-xs font-bold tracking-wider mb-6 uppercase">
+                            Top Popular Course
+                        </span>
+                        <h2 className="text-4xl md:text-5xl font-bold text-[#191919] leading-tight">
+                            Enroll Course Student Can <br /> Join With Us.
+                        </h2>
+                    </div>
+                    <div className="mt-6 md:mt-0">
+                        <Button href="/courses">Load More Course</Button>
+                    </div>
+                </div>
+
+                {/* Courses Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {courses.map((course) => (
+                        <div key={course.id} className="relative bg-[#F8F9FA] rounded-2xl p-5 border border-dashed border-[#7AC2F9] hover:border-[#7AC2F9] transition-all duration-300 hover:shadow-xl group overflow-hidden flex flex-col">
+                            {/* Top Section: Image & Category */}
+                            <div className="relative h-60 w-full overflow-hidden rounded-xl">
+                                <Image
+                                    src="/assets/images/coursesImg1.png"
+                                    alt={course.title}
+                                    fill
+                                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                                />
+                                <span className="absolute bottom-4 left-4 bg-[#7AC2F9] text-[#191919] px-4 py-1.5 rounded-md text-xs font-bold z-10">
+                                    {course.category}
+                                </span>
+                            </div>
+
+                            {/* Bottom Section: Content & Background Decoration */}
+                            <div className="relative flex-1 flex flex-col justify-between mt-5">
+                                {/* Decorative Background for Bottom Section */}
+                                <div className="absolute inset-0 z-0 pointer-events-none flex items-center justify-center">
+                                    <Image
+                                        src="/assets/images/cardBackgroundImg.png"
+                                        alt="decoration"
+                                        fill
+                                        className="object-contain opacity-100"
+                                    />
+                                </div>
+
+                                {/* Content Wrapper (Relative to sit above background) */}
+                                <div className="relative z-10 w-full">
+                                    <div className="flex justify-between items-center mb-3">
+                                        <div className="flex items-center gap-2">
+                                            {renderStars(course.rating)}
+                                            <span className="text-xs text-gray-500 font-bold">({course.rating}k)</span>
+                                        </div>
+                                        <span className="text-[#7AC2F9] font-bold text-lg">{course.price}</span>
+                                    </div>
+
+                                    <h3 className="text-xl font-bold text-[#191919] mb-4 leading-snug">
+                                        <Link href={`/courses/${course.id}`} className="hover:text-blue-500 transition-colors">
+                                            {course.title}
+                                        </Link>
+                                    </h3>
+
+                                    {/* Meta Info */}
+                                    <div className="flex items-center justify-between bg-white rounded-lg p-3 mb-5 shadow-sm">
+                                        <div className="flex items-center gap-1.5 text-gray-600 text-xs font-semibold">
+                                            <BookOpen size={14} />
+                                            <span>{course.lessons} Lesson</span>
+                                        </div>
+                                        <div className="flex items-center gap-1.5 text-gray-600 text-xs font-semibold">
+                                            <Clock size={14} />
+                                            <span>{course.duration}</span>
+                                        </div>
+                                        <div className="flex items-center gap-1.5 text-gray-600 text-xs font-semibold">
+                                            <User size={14} />
+                                            <span>{course.students} Students</span>
+                                        </div>
+                                    </div>
+
+                                    {/* Footer */}
+                                    <div className="flex items-center justify-between">
+                                        <div className="flex items-center gap-3">
+                                            <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm relative">
+                                                <Image
+                                                    src="/assets/images/courseInstructorImg1.png"
+                                                    alt={course.instructor}
+                                                    fill
+                                                    className="object-cover"
+                                                />
+                                            </div>
+                                            <span className="text-sm font-bold text-[#7AC2F9]">{course.instructor}</span>
+                                        </div>
+                                        <button className="px-6 py-2 bg-[#7AC2F9] text-[#191919] text-sm font-bold rounded-full hover:bg-blue-300 transition-colors flex items-center gap-2">
+                                            Enroll
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M5 12h14M12 5l7 7-7 7" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+    );
+};
+
+export default Courses;
