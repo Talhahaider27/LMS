@@ -1,15 +1,67 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
+
 const Newsletter = () => {
+    const sectionRef = useRef(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Newsletter content animations
+            gsap.from('.newsletter-title', {
+                scrollTrigger: {
+                    trigger: '.newsletter-title',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                x: -100,
+                duration: 0.8,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.newsletter-description', {
+                scrollTrigger: {
+                    trigger: '.newsletter-description',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                x: -100,
+                duration: 0.8,
+                delay: 0.2,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.newsletter-form', {
+                scrollTrigger: {
+                    trigger: '.newsletter-form',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                x: 100,
+                duration: 0.8,
+                delay: 0.3,
+                ease: 'power3.out'
+            });
+        }, sectionRef);
+
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <section className="py-16 bg-gradient-to-r from-cyan-300 to-blue-400 text-white mt-16">
+        <section ref={sectionRef} className="py-16 bg-gradient-to-r from-cyan-300 to-blue-400 text-white mt-16">
             <div className="container flex flex-col lg:flex-row items-center justify-between gap-8">
                 <div className="flex-1 text-center lg:text-left">
-                    <h2 className="text-3xl font-bold mb-2">Join Our Newsletter</h2>
-                    <p className="text-lg opacity-90 max-w-lg">
+                    <h2 className="newsletter-title text-3xl font-bold mb-2">Join Our Newsletter</h2>
+                    <p className="newsletter-description text-lg opacity-90 max-w-lg">
                         Subscribe to our newsletter to receive the latest news and updates about our courses and platform.
                     </p>
                 </div>
 
-                <form className="flex-1 flex bg-white p-1 rounded-lg max-w-lg w-full">
+                <form className="newsletter-form flex-1 flex bg-white p-1 rounded-lg max-w-lg w-full">
                     <input
                         type="email"
                         placeholder="Enter your email address"

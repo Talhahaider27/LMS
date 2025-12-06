@@ -1,7 +1,14 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Star, BookOpen, Clock, User } from 'lucide-react';
 import Button from '../common/Button';
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const courses = [
     {
@@ -79,36 +86,77 @@ const courses = [
 ];
 
 const Courses = () => {
+    const sectionRef = useRef(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Header animations
+            gsap.from('.courses-badge', {
+                scrollTrigger: {
+                    trigger: '.courses-badge',
+                    start: 'top 80%',
+                    once: true,
+                },
+                opacity: 0,
+                scale: 0.8,
+                duration: 0.6,
+                ease: 'back.out(1.7)'
+            });
+
+            gsap.from('.courses-title', {
+                scrollTrigger: {
+                    trigger: '.courses-title',
+                    start: 'top 80%',
+                    once: true,
+                },
+                opacity: 0,
+                x: -50,
+                duration: 0.8,
+                delay: 0.2,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.courses-button', {
+                scrollTrigger: {
+                    trigger: '.courses-button',
+                    start: 'top 80%',
+                    once: true,
+                },
+                opacity: 0,
+                x: 50,
+                duration: 0.8,
+                delay: 0.3,
+                ease: 'power3.out'
+            });
+
+            // Course cards simple stagger animation
+            gsap.fromTo('.course-card',
+                {
+                    opacity: 0,
+                    y: 60,
+                    scale: 0.8
+                },
+                {
+                    scrollTrigger: {
+                        trigger: sectionRef.current,
+                        start: 'top 75%',
+                        once: true,
+                    },
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 0.8,
+                    stagger: 0.2,
+                    ease: 'power2.out'
+                }
+            );
+        }, sectionRef);
+
+        return () => ctx.revert();
+    }, []);
+
     // Helper to render stars based on rating
     const renderStars = (rating) => {
-        const stars = [];
-        const fullStars = Math.floor(rating);
-        const hasHalfStar = rating % 1 !== 0;
-
-        for (let i = 0; i < 5; i++) {
-            if (i < fullStars) {
-                stars.push(<Star key={i} size={14} fill="#f5a623" color="#f5a623" />);
-            } else if (i === fullStars && hasHalfStar) {
-                // For simplicity in this iteration, we'll just use a full star or empty, 
-                // but ideally we'd have a half-star icon. 
-                // Given lucide-react might not have HalfStar easily accessible without custom SVG, 
-                // we will stick to filled/unfilled logic or just show 5 stars with count.
-                // However, the request asked to "show stars as per rating".
-                // Let's just show 5 stars but fill them based on rating roughly.
-                // Actually, let's just show the count of stars equal to the integer rating for now to match "utne stars show karwao jitni rating he".
-                // Wait, "utne stars show karwao jitni rating he" means if rating is 4, show 4 stars.
-                // Let's do that.
-            }
-        }
-        // Re-reading: "utne stars show karwao jitni rating he" -> Show number of stars equal to rating.
-        // If rating is 4.8, usually we show 5 stars with partial fill. 
-        // But if the user means "count of star icons", I will render `Math.round(rating)` stars.
-        // Let's stick to standard 5 stars but fill them.
-        // Actually, looking at the image, it shows 5 stars always, some filled some not? 
-        // The user said "neche sirf 1 star bna hua arha he or aage rating likhi hui he jab ke utne stars show karwao jitni rating he".
-        // Currently my code has 1 star icon and then text.
-        // So I need to render 5 stars.
-
         return (
             <div className="flex">
                 {[...Array(5)].map((_, i) => (
@@ -125,7 +173,7 @@ const Courses = () => {
     };
 
     return (
-        <section className="py-28 relative overflow-hidden">
+        <section ref={sectionRef} className="py-28 relative overflow-hidden">
             <div className="absolute inset-0 -z-10">
                 <Image
                     src="/assets/images/coursesSectionBackground.png"
@@ -141,14 +189,14 @@ const Courses = () => {
                 <div className="flex flex-col md:flex-row justify-between items-center mb-12">
                     <div className="text-left max-w-2xl">
 
-                        <span className="inline-block py-2 px-6 rounded-md bg-[#E9E2FF] text-[#191919] text-xs font-bold tracking-wider mb-6 uppercase">
+                        <span className="courses-badge inline-block py-2 px-6 rounded-md bg-[#E9E2FF] text-[#191919] text-xs font-bold tracking-wider mb-6 uppercase">
                             Top Popular Course
                         </span>
-                        <h2 className="text-4xl md:text-5xl font-bold text-[#191919] leading-tight">
+                        <h2 className="courses-title text-4xl md:text-5xl font-bold text-[#191919] leading-tight">
                             Enroll Course Student Can <br /> Join With Us.
                         </h2>
                     </div>
-                    <div className="mt-6 md:mt-0">
+                    <div className="courses-button mt-6 md:mt-0">
                         <Button href="/courses">Load More Course</Button>
                     </div>
                 </div>
@@ -156,7 +204,7 @@ const Courses = () => {
                 {/* Courses Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     {courses.map((course) => (
-                        <div key={course.id} className="relative bg-[#F8F9FA] rounded-2xl p-5 border border-dashed border-[#7AC2F9] hover:border-[#7AC2F9] transition-all duration-300 hover:shadow-xl group overflow-hidden flex flex-col">
+                        <div key={course.id} className="course-card relative bg-[#F8F9FA] rounded-2xl p-5 border border-dashed border-[#7AC2F9] hover:border-[#7AC2F9] transition-all duration-300 hover:shadow-xl group overflow-hidden flex flex-col">
                             {/* Top Section: Image & Category */}
                             <div className="relative h-60 w-full overflow-hidden rounded-xl">
                                 <Image

@@ -1,34 +1,41 @@
-import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 const Button = ({
-    href,
-    onClick,
-    children,
-    className = "",
-    icon = <ArrowRight size={20} />
+  href,
+  onClick,
+  children,
+  className = "",
+  icon = <ArrowRight size={16} strokeWidth={2} />
 }) => {
-    // Default styles matching the requested design
-    // bg-[#7AC2F9] (Blue), text-[#191919] (Black content), Pill shape
-    // Arrow circle: bg-[#191919] (Black), text-white
+  const Component = href ? Link : "button";
+  const props = href ? { href } : { onClick };
 
-    // User asked for "button ke content ka color bhi black rakho".
-    // I am assuming this means the main text.
+  return (
+    <Component
+      {...props}
+      className={`group inline-flex items-center 
+      bg-[#7AC2F9] text-black 
+      rounded-full 
+      pl-5 pr-0 py-1.5
+      transition-all 
+      hover:bg-[#6AB4ED]
+      ${className}`}
+      style={{ height: "38px" }}
+    >
+      <span className="font-semibold text-sm mr-3">{children}</span>
 
-    const Component = href ? Link : 'button';
-    const props = href ? { href } : { onClick };
-
-    return (
-        <Component
-            {...props}
-            className={`group inline-flex items-center bg-[#7AC2F9] text-[#191919] rounded-full pl-8 pr-2 py-2 transition-all hover:bg-blue-300 ${className}`}
-        >
-            <span className="font-semibold text-lg mr-4">{children}</span>
-            <span className="w-10 h-10 rounded-full bg-[#191919] text-white flex items-center justify-center group-hover:bg-gray-800 transition-colors">
-                {icon}
-            </span>
-        </Component>
-    );
+      {/* Circle touching the edge - color controlled by parent */}
+      <span
+        className={`w-10 h-10 rounded-full 
+        flex items-center justify-center 
+        -mr-1 transition-all
+        ${className?.includes('bg-[#191919]') ? 'bg-white text-[#191919] group-hover:bg-gray-100' : 'bg-[#191919] text-white group-hover:bg-[#2a2a2a]'}`}
+      >
+        {icon}
+      </span>
+    </Component>
+  );
 };
 
 export default Button;

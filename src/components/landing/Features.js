@@ -1,16 +1,154 @@
+'use client';
+
 import Image from 'next/image';
 import Button from '../common/Button';
+import { useEffect, useRef } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Features = () => {
+    const sectionRef = useRef(null);
+    const badgeRef = useRef(null);
+
+    useEffect(() => {
+        const ctx = gsap.context(() => {
+            // Images grid animation
+            gsap.from('.feature-image-1', {
+                scrollTrigger: {
+                    trigger: '.feature-image-1',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                x: -100,
+                rotation: -10,
+                duration: 1,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.feature-image-2', {
+                scrollTrigger: {
+                    trigger: '.feature-image-2',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                x: 100,
+                rotation: 10,
+                duration: 1,
+                delay: 0.2,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.feature-image-3', {
+                scrollTrigger: {
+                    trigger: '.feature-image-3',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                y: 100,
+                duration: 1,
+                delay: 0.4,
+                ease: 'power3.out'
+            });
+
+            // Experience badge animation with rotation
+            if (badgeRef.current) {
+                gsap.from(badgeRef.current, {
+                    scrollTrigger: {
+                        trigger: badgeRef.current,
+                        start: 'top 80%',
+                    },
+                    opacity: 0,
+                    scale: 0,
+                    rotation: 360,
+                    duration: 1.2,
+                    delay: 0.6,
+                    ease: 'elastic.out(1, 0.5)'
+                });
+
+                // Continuous pulse animation
+                gsap.to(badgeRef.current, {
+                    scale: 1.05,
+                    duration: 1.5,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'power1.inOut'
+                });
+            }
+
+            // Content animations
+            gsap.from('.features-badge', {
+                scrollTrigger: {
+                    trigger: '.features-badge',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                y: -30,
+                duration: 0.6,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.features-title', {
+                scrollTrigger: {
+                    trigger: '.features-title',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                x: 50,
+                duration: 0.8,
+                delay: 0.2,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.features-description', {
+                scrollTrigger: {
+                    trigger: '.features-description',
+                    start: 'top 80%',
+                },
+                opacity: 0,
+                y: 30,
+                duration: 0.8,
+                delay: 0.3,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.feature-point', {
+                scrollTrigger: {
+                    trigger: '.feature-point',
+                    start: 'top 85%',
+                },
+                opacity: 0,
+                x: 50,
+                duration: 0.6,
+                stagger: 0.2,
+                ease: 'power3.out'
+            });
+
+            gsap.from('.features-button', {
+                scrollTrigger: {
+                    trigger: '.features-button',
+                    start: 'top 85%',
+                },
+                opacity: 0,
+                scale: 0.8,
+                duration: 0.6,
+                ease: 'back.out(1.7)'
+            });
+        }, sectionRef);
+
+        return () => ctx.revert();
+    }, []);
+
     return (
-        <section className="py-20 bg-white overflow-hidden">
+        <section ref={sectionRef} className="py-20 bg-white overflow-hidden">
             <div className="container mx-auto px-4">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
                     {/* Left Side - Image Grid */}
                     <div className="relative">
                         <div className="relative w-full aspect-square max-w-[500px] mx-auto lg:mx-0">
                             {/* Main Image (Top Left) */}
-                            <div className="absolute top-0 left-0 w-[50%] h-[50.5%] rounded-md overflow-hidden shadow-lg z-10">
+                            <div className="feature-image-1 absolute top-0 left-0 w-[50%] h-[50.5%] rounded-md overflow-hidden shadow-lg z-10">
                                 <Image
                                     src="/assets/images/aboutSectionImg2.png"
                                     alt="Student learning"
@@ -20,7 +158,7 @@ const Features = () => {
                             </div>
 
                             {/* Secondary Image (Top Right) */}
-                            <div className="absolute top-12 right-0 w-[45%] h-[41%] rounded-md overflow-hidden shadow-md z-0">
+                            <div className="feature-image-2 absolute top-12 right-0 w-[45%] h-[41%] rounded-md overflow-hidden shadow-md z-0">
                                 <Image
                                     src="/assets/images/aboutSectionImg3.png"
                                     alt="Campus building"
@@ -40,7 +178,7 @@ const Features = () => {
                             </div>
 
                             {/* Bottom Image (Bottom Center) */}
-                            <div className="absolute bottom-0 left-1/2 transform w-[85%] h-[45%] rounded-md -translate-x-1/4 overflow-hidden shadow-lg z-20">
+                            <div className="feature-image-3 absolute bottom-0 left-1/2 transform w-[85%] h-[45%] rounded-md -translate-x-1/4 overflow-hidden shadow-lg z-20">
                                 <Image
                                     src="/assets/images/aboutSectionImg1.png"
                                     alt="Group of students"
@@ -50,7 +188,7 @@ const Features = () => {
                             </div>
 
                             {/* Experience Badge (Center) */}
-                            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30">
+                            <div ref={badgeRef} className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-30">
                                 <div className="w-32 h-32 md:w-40 md:h-40 bg-blue-400 rounded-full flex flex-col items-center justify-center text-center text-black shadow-xl border-[4px] border-gray-900">
                                     <span className="text-3xl md:text-4xl font-bold leading-none">8+</span>
                                     <span className="text-sm md:text-base font-medium leading-tight mt-1">Years Of <br /> Experiences</span>
@@ -61,10 +199,10 @@ const Features = () => {
 
                     {/* Right Side - Content */}
                     <div>
-                        <span className="inline-block py-2 px-6 rounded-md bg-[#E9E2FF] text-[#191919] text-xs font-bold tracking-wider mb-6 uppercase">
+                        <span className="features-badge inline-block py-2 px-6 rounded-md bg-[#E9E2FF] text-[#191919] text-xs font-bold tracking-wider mb-6 uppercase">
                             Our About Us
                         </span>
-                        <h2 className="text-4xl md:text-[42px] font-bold text-gray-900 mb-6 leading-tight">
+                        <h2 className="features-title text-4xl md:text-[42px] font-bold text-gray-900 mb-6 leading-tight">
                             Learn & Grow Your <span className="relative inline-block">
                                 Skills
                                 <svg className="absolute w-full h-3 -bottom-1 left-0 text-blue-300 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none">
@@ -72,18 +210,18 @@ const Features = () => {
                                 </svg>
                             </span> <br /> From Anywhere
                         </h2>
-                        <p className="text-gray-500 mb-8 leading-relaxed text-lg">
+                        <p className="features-description text-gray-500 mb-8 leading-relaxed text-lg">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
-                            <div>
+                            <div className="feature-point">
                                 <h4 className="font-bold text-gray-900 mb-2 uppercase text-sm tracking-wide">Flexible Classes</h4>
                                 <p className="text-sm text-gray-500 leading-relaxed">
                                     Suspendisse ultrices gravida dictum fusce placerat ultricies integer quis auctor elit sed vulputate mi sit.
                                 </p>
                             </div>
-                            <div>
+                            <div className="feature-point">
                                 <h4 className="font-bold text-gray-900 mb-2 uppercase text-sm tracking-wide">Flexible Classes</h4>
                                 <p className="text-sm text-gray-500 leading-relaxed">
                                     Suspendisse ultrices gravida dictum fusce placerat ultricies integer quis auctor elit sed vulputate mi sit.
@@ -91,9 +229,11 @@ const Features = () => {
                             </div>
                         </div>
 
-                        <Button href="/about">
-                            Load More
-                        </Button>
+                        <div className="features-button">
+                            <Button href="/about">
+                                Load More
+                            </Button>
+                        </div>
                     </div>
                 </div>
             </div>
