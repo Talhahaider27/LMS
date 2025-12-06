@@ -9,7 +9,7 @@ import DiscoverGain from "@/components/landing/DiscoverGain";
 import Blog from "@/components/landing/Blog";
 import Newsletter from "@/components/landing/Newsletter";
 
-export default function Home() {
+export default function Home() { 
   return (
     <>
       <Hero />
