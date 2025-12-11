@@ -113,13 +113,13 @@ const Hero = () => {
                     src="/assets/images/heroSectionBackground.png"
                     alt="Hero Background"
                     fill
-                    className="object-cover object-right"
+                    className="object-cover object-center md:object-right"
                     quality={100}
                     priority
                 />
             </div>
-            <div className="container mx-auto px-4">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-[600px]">
+            <div className="container mx-auto px-4 md:px-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center min-h-[500px] md:min-h-[600px]">
                     {/* Left Content */}
                     <div ref={contentRef} className="z-10 py-12 lg:py-0 relative">
                         <span className="hero-badge text-[#7AC2F9] font-semibold uppercase tracking-wider mb-4 block text-sm">
@@ -167,12 +167,12 @@ const Hero = () => {
                         </div>
 
                         {/* Floating Instructor Box */}
-                        <div ref={floatingBoxRef} className="absolute bottom-20 left-[-70px] bg-white py-6 px-12 rounded-2xl shadow-[0px_0px_30px_rgba(0,0,0,0.12)] z-20 max-w-xs">
-                            <h3 className="text-2xl font-bold text-[#7AC2F9] mb-1">200+ <span className="text-[#191919] text-2xl font-semibold">Instructor</span></h3>
+                        <div ref={floatingBoxRef} className="hidden lg:block absolute bottom-20 left-[-70px] bg-white py-4 px-6 md:py-6 md:px-12 rounded-2xl shadow-[0px_0px_30px_rgba(0,0,0,0.12)] z-20 max-w-xs">
+                            <h3 className="text-xl md:text-2xl font-bold text-[#7AC2F9] mb-1">200+ <span className="text-[#191919] text-xl md:text-2xl font-semibold">Instructor</span></h3>
                             <div className="flex items-center mt-3">
                                 <div className="flex -space-x-3 items-center">
                                     {[1, 2, 3, 4].map((i) => (
-                                        <div key={i} className="instructor-avatar w-10 h-10 rounded-full border-2 border-white bg-gray-300 overflow-hidden relative">
+                                        <div key={i} className="instructor-avatar w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-white bg-gray-300 overflow-hidden relative">
                                             <Image
                                                 src={`/assets/images/courseInstructorImg1.png`}
                                                 alt={`Instructor ${i}`}
@@ -181,8 +181,8 @@ const Hero = () => {
                                             />
                                         </div>
                                     ))}
-                                    <button className="instructor-avatar w-10 h-10 rounded-full bg-[#191919] border-2 border-white text-white flex items-center justify-center hover:bg-[#7AC2F9] transition-colors relative z-10">
-                                        <Plus size={16} />
+                                    <button className="instructor-avatar w-8 h-8 md:w-10 md:h-10 rounded-full bg-[#191919] border-2 border-white text-white flex items-center justify-center hover:bg-[#7AC2F9] transition-colors relative z-10">
+                                        <Plus size={14} className="md:size-4" />
                                     </button>
                                 </div>
                             </div>
