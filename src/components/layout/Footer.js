@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Facebook, Twitter, Instagram, Linkedin, Send } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
@@ -13,31 +14,32 @@ const Footer = () => {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            // Footer columns stagger animation
+            // Footer columns stagger animation - simple and subtle
             gsap.from('.footer-column', {
                 scrollTrigger: {
                     trigger: '.footer-column',
                     start: 'top 90%',
+                    once: true
                 },
                 opacity: 0,
-                y: 50,
-                duration: 0.8,
-                stagger: 0.2,
-                ease: 'power3.out'
+                y: 30,
+                duration: 0.6,
+                stagger: 0.15,
+                ease: 'power2.out'
             });
 
-            // Social icons animation
+            // Social icons animation - simple fade in
             gsap.from('.footer-social-icon', {
                 scrollTrigger: {
                     trigger: '.footer-social-icon',
                     start: 'top 90%',
+                    once: true
                 },
                 opacity: 0,
-                scale: 0,
-                rotation: 360,
-                duration: 0.6,
-                stagger: 0.1,
-                ease: 'back.out(1.7)'
+                y: 10,
+                duration: 0.5,
+                stagger: 0.08,
+                ease: 'power2.out'
             });
 
             // Copyright fade in
@@ -45,11 +47,12 @@ const Footer = () => {
                 scrollTrigger: {
                     trigger: '.footer-copyright',
                     start: 'top 95%',
+                    once: true
                 },
                 opacity: 0,
-                y: 20,
-                duration: 0.8,
-                ease: 'power3.out'
+                y: 10,
+                duration: 0.6,
+                ease: 'power2.out'
             });
 
             // Footer links hover animation
@@ -77,11 +80,30 @@ const Footer = () => {
     }, []);
 
     return (
-        <footer ref={footerRef} className="bg-gray-900 text-white pt-16 pb-8">
-            <div className="container flex flex-col gap-8">
+        <footer ref={footerRef} className="relative text-white pt-16 pb-8 overflow-hidden">
+            {/* Background Image */}
+            <div className="absolute inset-0 -z-10">
+                <Image
+                    src="/assets/images/footer-bg.png"
+                    alt="Footer Background"
+                    fill
+                    className="object-cover"
+                    quality={100}
+                />
+            </div>
+            
+            <div className="container flex flex-col gap-8 relative z-10">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     <div className="footer-column">
-                        <h3 className="text-2xl font-extrabold mb-4 text-white">LMS Platform</h3>
+                        <div className="mb-4">
+                            <Image
+                                src="/assets/images/footer-logo.png"
+                                alt="Footer Logo"
+                                width={220}
+                                height={80}
+                                className="object-contain"
+                            />
+                        </div>
                         <p className="text-gray-300 mb-6 leading-relaxed">
                             Achieving Your Dreams Through Education. Join our community of lifelong learners.
                         </p>

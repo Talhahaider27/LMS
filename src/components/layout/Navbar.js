@@ -31,13 +31,13 @@ const Navbar = () => {
         ease: 'power3.out'
       });
 
-      // Logo scale animation
+      // Logo simple fade in animation
       gsap.from(logoRef.current, {
-        scale: 0,
-        rotation: -180,
-        duration: 1,
+        opacity: 0,
+        y: -20,
+        duration: 0.8,
         delay: 0.5,
-        ease: 'back.out(1.7)'
+        ease: 'power2.out'
       });
 
       // Nav links stagger animation

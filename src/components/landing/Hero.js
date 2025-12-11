@@ -82,13 +82,13 @@ const Hero = () => {
                     ease: 'power3.out'
                 });
 
-                // Continuous floating animation
+                // Continuous subtle floating animation
                 gsap.to(floatingBoxRef.current, {
-                    y: -10,
-                    duration: 2,
+                    y: -5,
+                    duration: 3,
                     repeat: -1,
                     yoyo: true,
-                    ease: 'power1.inOut'
+                    ease: 'sine.inOut'
                 });
             }
 

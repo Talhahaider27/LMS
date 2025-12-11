@@ -14,126 +14,123 @@ const Features = () => {
 
     useEffect(() => {
         const ctx = gsap.context(() => {
-            // Images grid animation
+            // Images grid animation - simple fade in
             gsap.from('.feature-image-1', {
                 scrollTrigger: {
                     trigger: '.feature-image-1',
                     start: 'top 80%',
+                    once: true
                 },
                 opacity: 0,
-                x: -100,
-                rotation: -10,
-                duration: 1,
-                ease: 'power3.out'
+                y: 30,
+                duration: 0.8,
+                ease: 'power2.out'
             });
 
             gsap.from('.feature-image-2', {
                 scrollTrigger: {
                     trigger: '.feature-image-2',
                     start: 'top 80%',
+                    once: true
                 },
                 opacity: 0,
-                x: 100,
-                rotation: 10,
-                duration: 1,
-                delay: 0.2,
-                ease: 'power3.out'
+                y: 30,
+                duration: 0.8,
+                delay: 0.15,
+                ease: 'power2.out'
             });
 
             gsap.from('.feature-image-3', {
                 scrollTrigger: {
                     trigger: '.feature-image-3',
                     start: 'top 80%',
+                    once: true
                 },
                 opacity: 0,
-                y: 100,
-                duration: 1,
-                delay: 0.4,
-                ease: 'power3.out'
+                y: 30,
+                duration: 0.8,
+                delay: 0.3,
+                ease: 'power2.out'
             });
 
-            // Experience badge animation with rotation
+            // Experience badge animation - simple fade in
             if (badgeRef.current) {
                 gsap.from(badgeRef.current, {
                     scrollTrigger: {
                         trigger: badgeRef.current,
                         start: 'top 80%',
+                        once: true
                     },
                     opacity: 0,
-                    scale: 0,
-                    rotation: 360,
-                    duration: 1.2,
-                    delay: 0.6,
-                    ease: 'elastic.out(1, 0.5)'
-                });
-
-                // Continuous pulse animation
-                gsap.to(badgeRef.current, {
-                    scale: 1.05,
-                    duration: 1.5,
-                    repeat: -1,
-                    yoyo: true,
-                    ease: 'power1.inOut'
+                    scale: 0.9,
+                    duration: 0.8,
+                    delay: 0.45,
+                    ease: 'power2.out'
                 });
             }
 
-            // Content animations
+            // Content animations - simple fade in
             gsap.from('.features-badge', {
                 scrollTrigger: {
                     trigger: '.features-badge',
                     start: 'top 80%',
+                    once: true
                 },
                 opacity: 0,
-                y: -30,
+                y: 20,
                 duration: 0.6,
-                ease: 'power3.out'
+                ease: 'power2.out'
             });
 
             gsap.from('.features-title', {
                 scrollTrigger: {
                     trigger: '.features-title',
                     start: 'top 80%',
+                    once: true
                 },
                 opacity: 0,
-                x: 50,
+                y: 20,
                 duration: 0.8,
-                delay: 0.2,
-                ease: 'power3.out'
+                delay: 0.15,
+                ease: 'power2.out'
             });
 
             gsap.from('.features-description', {
                 scrollTrigger: {
                     trigger: '.features-description',
                     start: 'top 80%',
+                    once: true
                 },
                 opacity: 0,
-                y: 30,
+                y: 20,
                 duration: 0.8,
-                delay: 0.3,
-                ease: 'power3.out'
+                delay: 0.25,
+                ease: 'power2.out'
             });
 
             gsap.from('.feature-point', {
                 scrollTrigger: {
                     trigger: '.feature-point',
                     start: 'top 85%',
+                    once: true
                 },
                 opacity: 0,
-                x: 50,
+                y: 20,
                 duration: 0.6,
-                stagger: 0.2,
-                ease: 'power3.out'
+                stagger: 0.15,
+                ease: 'power2.out'
             });
 
             gsap.from('.features-button', {
                 scrollTrigger: {
                     trigger: '.features-button',
                     start: 'top 85%',
+                    once: true
                 },
                 opacity: 0,
-                scale: 0.8,
+                y: 20,
                 duration: 0.6,
-                ease: 'back.out(1.7)'
+                ease: 'power2.out'
             });
         }, sectionRef);
 

@@ -52,8 +52,19 @@ const Newsletter = () => {
     }, []);
 
     return (
-        <section ref={sectionRef} className="py-16 bg-gradient-to-r from-cyan-300 to-blue-400 text-white mt-16">
-            <div className="container flex flex-col lg:flex-row items-center justify-between gap-8">
+        <section ref={sectionRef} className="relative py-16 text-white mt-16 overflow-hidden">
+            {/* Background Image */}
+            <div className="absolute inset-0 -z-10">
+                <div className="relative w-full h-full">
+                    <img
+                        src="/assets/images/newsletter-bg.png"
+                        alt="Newsletter Background"
+                        className="w-full h-full object-cover"
+                    />
+                </div>
+            </div>
+            
+            <div className="container flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
                 <div className="flex-1 text-center lg:text-left">
                     <h2 className="newsletter-title text-3xl font-bold mb-2">Join Our Newsletter</h2>
                     <p className="newsletter-description text-lg opacity-90 max-w-lg">
