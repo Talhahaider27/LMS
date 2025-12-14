@@ -132,10 +132,10 @@ const Navbar = () => {
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center gap-8">
-            <Link href="/tutors" className="nav-link font-medium text-gray-700 hover:text-black transition-colors">Find Tutors</Link>
-            <Link href="/business" className="nav-link font-medium text-gray-700 hover:text-black transition-colors">For Business</Link>
-            <Link href="/become-tutor" className="nav-link font-medium text-gray-700 hover:text-black transition-colors">Become A Tutor</Link>
-            <Link href="/progress" className="nav-link font-medium text-gray-700 hover:text-black transition-colors">Proven Progress</Link>
+            <Link href="/courses" className="nav-link font-medium text-gray-700 hover:text-black transition-colors">Courses</Link>
+            <Link href="/tutoring" className="nav-link font-medium text-gray-700 hover:text-black transition-colors">1:1 Tutoring</Link>
+            <Link href="/parent-hub" className="nav-link font-medium text-gray-700 hover:text-black transition-colors">Parent Hub</Link>
+            <Link href="/about" className="nav-link font-medium text-gray-700 hover:text-black transition-colors">About Us</Link>
           </div>
 
           {/* Login Button */}

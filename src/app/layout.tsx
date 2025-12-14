@@ -4,8 +4,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 export const metadata: Metadata = {
-  title: "LMS Platform",
-  description: "Achieving Your Dreams Through Education",
+  title: "Skill Share - Empowering Learning. Inspiring Growth.",
+  description: "Expert tutoring, short courses, webinars, and parent support — all designed to build academic success, confidence, and lifelong skills.",
 };
 
 export default function RootLayout({

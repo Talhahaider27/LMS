@@ -123,22 +123,27 @@ const Hero = () => {
                     {/* Left Content */}
                     <div ref={contentRef} className="z-10 py-12 lg:py-0 relative">
                         <span className="hero-badge text-[#7AC2F9] font-semibold uppercase tracking-wider mb-4 block text-sm">
-                            WELCOME TO LEARNING HUB
+                            WELCOME TO SKILL SHARE
                         </span>
                         <h1 className="hero-title text-[42px] md:text-[52px] lg:text-[58px] leading-[1.1] font-bold mb-6 text-[#191919]">
-                            Achieving Your Dreams <br /> Through Education
+                            Empowering Learning. <br /> Inspiring Growth.
                         </h1>
                         <p className="hero-description text-base text-gray-600 mb-8 max-w-lg leading-relaxed">
-                            We work with schools, families, and young people to close the
-                            opportunity gap through culturally competent mentoring,
-                            inclusion support, teacher training, and family guidance.
+                            Skill Share is an online learning platform offering expert tutoring, short courses, webinars, and parent support — all designed to build academic success, confidence, and lifelong skills.
                         </p>
 
-                        <div className="flex items-center gap-4 relative">
-                            <div className="hero-button">
-                                <Button href="/courses" className="bg-[#78bdfd] text-[#191919] hover:bg-[#5fa3e8] font-semibold px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition-all">
-                                    Find Courses
-                                </Button>
+                        <div className="flex flex-col gap-4 relative max-w-lg">
+                            <div className="hero-search w-full">
+                                <div className="relative">
+                                    <input
+                                        type="text"
+                                        placeholder="Search for courses, topics or skills…"
+                                        className="w-full px-6 py-4 rounded-full border-2 border-gray-300 focus:border-[#78bdfd] focus:outline-none text-gray-700 shadow-md"
+                                    />
+                                    <button className="absolute right-2 top-1/2 -translate-y-1/2 bg-[#78bdfd] text-white px-6 py-2 rounded-full hover:bg-[#5fa3e8] transition-colors font-semibold">
+                                        Search
+                                    </button>
+                                </div>
                             </div>
 
                             {/* Dotted Arrow Decoration */}
@@ -166,16 +171,17 @@ const Hero = () => {
                             />
                         </div>
 
-                        {/* Floating Instructor Box */}
+                        {/* Floating Expert Tutors Box */}
                         <div ref={floatingBoxRef} className="hidden lg:block absolute bottom-20 left-[-70px] bg-white py-4 px-6 md:py-6 md:px-12 rounded-2xl shadow-[0px_0px_30px_rgba(0,0,0,0.12)] z-20 max-w-xs">
-                            <h3 className="text-xl md:text-2xl font-bold text-[#7AC2F9] mb-1">200+ <span className="text-[#191919] text-xl md:text-2xl font-semibold">Instructor</span></h3>
+                            <h3 className="text-xl md:text-2xl font-bold text-[#7AC2F9] mb-1">Expert <span className="text-[#191919] text-xl md:text-2xl font-semibold">Tutors</span></h3>
+                            <p className="text-sm text-gray-600 mt-2">DBS-checked & youth-trained</p>
                             <div className="flex items-center mt-3">
                                 <div className="flex -space-x-3 items-center">
                                     {[1, 2, 3, 4].map((i) => (
                                         <div key={i} className="instructor-avatar w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-white bg-gray-300 overflow-hidden relative">
                                             <Image
                                                 src={`/assets/images/courseInstructorImg1.png`}
-                                                alt={`Instructor ${i}`}
+                                                alt={`Tutor ${i}`}
                                                 fill
                                                 className="object-cover"
                                             />

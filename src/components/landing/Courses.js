@@ -186,18 +186,22 @@ const Courses = () => {
 
             <div className="container mx-auto px-4">
                 {/* Header Section */}
-                <div className="flex flex-col md:flex-row justify-between items-center mb-12">
-                    <div className="text-left max-w-2xl">
+                <div className="flex flex-col items-center text-center mb-12">
+                    <div className="max-w-3xl">
 
                         <span className="courses-badge inline-block py-2 px-6 rounded-md bg-[#E9E2FF] text-[#191919] text-xs font-bold tracking-wider mb-6 uppercase">
-                            Top Popular Course
+                            1:1 Expert Tutoring
                         </span>
-                        <h2 className="courses-title text-4xl md:text-5xl font-bold text-[#191919] leading-tight">
-                            Enroll Course Student Can <br /> Join With Us.
+                        <h2 className="courses-title text-4xl md:text-5xl font-bold text-[#191919] leading-tight mb-6">
+                            Expert Tutoring, Tailored to Every Learner
                         </h2>
-                    </div>
-                    <div className="courses-button mt-6 md:mt-0">
-                        <Button href="/courses">Load More Course</Button>
+                        <p className="text-lg text-gray-600 mb-8">
+                            Personalised support from DBS-checked, youth-development-trained tutors.
+                        </p>
+                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                            <Button href="/tutors">Meet Our Tutors</Button>
+                            <Button href="/book" className="bg-[#191919] text-white hover:bg-gray-800">Book a Session</Button>
+                        </div>
                     </div>
                 </div>
 

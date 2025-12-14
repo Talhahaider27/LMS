@@ -11,9 +11,12 @@ import Button from '../common/Button';
 gsap.registerPlugin(ScrollTrigger);
 
 const posts = [
-    { id: 1, title: 'How to Become a Web Developer in 2024', category: 'Development', date: 'Dec 01, 2023' },
-    { id: 2, title: '10 Tips for Better UI Design', category: 'Design', date: 'Nov 28, 2023' },
-    { id: 3, title: 'The Future of Artificial Intelligence', category: 'Technology', date: 'Nov 25, 2023' },
+    { id: 1, title: 'Supporting Your Child with ADHD at Home', category: 'SEND Support', date: 'Dec 10, 2025' },
+    { id: 2, title: '10 Study Tips for Better Focus and Retention', category: 'Student Tips', date: 'Dec 08, 2025' },
+    { id: 3, title: 'Building Resilience in Young People', category: 'Wellbeing', date: 'Dec 05, 2025' },
+    { id: 4, title: 'How to Talk to Your Teen About Mental Health', category: 'Parent Guide', date: 'Dec 03, 2025' },
+    { id: 5, title: 'Creating Effective Homework Routines', category: 'Parent Guide', date: 'Nov 28, 2025' },
+    { id: 6, title: 'Understanding Dyslexia: A Parent\'s Guide', category: 'SEND Support', date: 'Nov 25, 2025' },
 ];
 
 const Blog = () => {
@@ -80,15 +83,18 @@ const Blog = () => {
                 <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-12 gap-4">
                     <div>
                         <span className="blog-subtitle inline-block py-2 px-5 rounded-md bg-[#E9E2FF] text-[#191919] text-xs font-bold tracking-wider mb-4 uppercase">
-                            BLOG POST
+                            FREE RESOURCES
                         </span>
                         <h2 className="blog-title text-4xl md:text-[42px] font-bold text-[#191919] leading-tight">
-                            Most Popular Post.
+                            Free Articles and Resources
                         </h2>
+                        <p className="text-gray-600 mt-3 max-w-2xl">
+                            Parent guides, study tips, wellbeing articles, teen communication advice, and SEND support blogs.
+                        </p>
                     </div>
                     <div className="blog-button">
-                        <Button href="/blog" className="shadow-md hover:shadow-lg">
-                            All Blog Post
+                        <Button href="/parent-hub" className="shadow-md hover:shadow-lg">
+                            Visit the Parent Hub
                         </Button>
                     </div>
                 </div>

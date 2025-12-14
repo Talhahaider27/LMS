@@ -105,7 +105,7 @@ const Footer = () => {
                             />
                         </div>
                         <p className="text-gray-300 mb-6 leading-relaxed">
-                            Achieving Your Dreams Through Education. Join our community of lifelong learners.
+                            Empowering learning through expert tutoring, courses, and parent support. Building confidence and lifelong skills.
                         </p>
                         <div className="flex gap-4">
                             <a href="#" className="footer-social-icon text-gray-300 hover:text-primary transition-colors"><Facebook size={20} /></a>
@@ -118,20 +118,20 @@ const Footer = () => {
                     <div className="footer-column">
                         <h4 className="text-lg mb-6">Quick Links</h4>
                         <ul className="flex flex-col gap-2">
-                            <li><Link href="/about" className="footer-link text-gray-300 hover:text-primary transition-colors">About Us</Link></li>
-                            <li><Link href="/courses" className="footer-link text-gray-300 hover:text-primary transition-colors">Courses</Link></li>
-                            <li><Link href="/mentors" className="footer-link text-gray-300 hover:text-primary transition-colors">Mentors</Link></li>
-                            <li><Link href="/contact" className="footer-link text-gray-300 hover:text-primary transition-colors">Contact</Link></li>
+                            <li><Link href="/about" className="footer-link text-gray-300 hover:text-primary transition-colors">About Skill Share</Link></li>
+                            <li><Link href="/safeguarding" className="footer-link text-gray-300 hover:text-primary transition-colors">Safeguarding and Policies</Link></li>
+                            <li><Link href="/faq" className="footer-link text-gray-300 hover:text-primary transition-colors">Frequently Asked Questions</Link></li>
+                            <li><Link href="/contact" className="footer-link text-gray-300 hover:text-primary transition-colors">Contact Us</Link></li>
                         </ul>
                     </div>
 
                     <div className="footer-column">
                         <h4 className="text-lg mb-6">Resources</h4>
                         <ul className="flex flex-col gap-2">
-                            <li><Link href="/blog" className="footer-link text-gray-300 hover:text-primary transition-colors">Blog</Link></li>
-                            <li><Link href="/faq" className="footer-link text-gray-300 hover:text-primary transition-colors">FAQ</Link></li>
-                            <li><Link href="/support" className="footer-link text-gray-300 hover:text-primary transition-colors">Support</Link></li>
-                            <li><Link href="/terms" className="footer-link text-gray-300 hover:text-primary transition-colors">Terms of Service</Link></li>
+                            <li><Link href="/parent-hub" className="footer-link text-gray-300 hover:text-primary transition-colors">Parent Hub</Link></li>
+                            <li><Link href="/courses" className="footer-link text-gray-300 hover:text-primary transition-colors">Courses</Link></li>
+                            <li><Link href="/tutoring" className="footer-link text-gray-300 hover:text-primary transition-colors">1:1 Tutoring</Link></li>
+                            <li><Link href="/articles" className="footer-link text-gray-300 hover:text-primary transition-colors">Articles & Guides</Link></li>
                         </ul>
                     </div>
 
@@ -153,7 +153,7 @@ const Footer = () => {
                 </div>
 
                 <div className="footer-copyright border-t border-gray-800 pt-6 text-center text-gray-500 text-sm">
-                    <p>&copy; {new Date().getFullYear()} LMS Platform. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} Skill Share. All rights reserved.</p>
                 </div>
             </div>
         </footer>

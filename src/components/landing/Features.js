@@ -197,38 +197,50 @@ const Features = () => {
                     {/* Right Side - Content */}
                     <div>
                         <span className="features-badge inline-block py-2 px-6 rounded-md bg-[#E9E2FF] text-[#191919] text-xs font-bold tracking-wider mb-6 uppercase">
-                            Our About Us
+                            Why Choose Us
                         </span>
                         <h2 className="features-title text-4xl md:text-[42px] font-bold text-gray-900 mb-6 leading-tight">
-                            Learn & Grow Your <span className="relative inline-block">
-                                Skills
+                            Why Choose <span className="relative inline-block">
+                                Skill Share
                                 <svg className="absolute w-full h-3 -bottom-1 left-0 text-blue-300 -z-10" viewBox="0 0 100 10" preserveAspectRatio="none">
                                     <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="3" fill="none" />
                                 </svg>
-                            </span> <br /> From Anywhere
+                            </span>
                         </h2>
                         <p className="features-description text-gray-500 mb-8 leading-relaxed text-lg">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+                            Everything you need for academic success, personal growth, and family support — all in one place.
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
                             <div className="feature-point">
-                                <h4 className="font-bold text-gray-900 mb-2 uppercase text-sm tracking-wide">Flexible Classes</h4>
+                                <h4 className="font-bold text-gray-900 mb-2 uppercase text-sm tracking-wide">Courses and Tutoring in One Place</h4>
                                 <p className="text-sm text-gray-500 leading-relaxed">
-                                    Suspendisse ultrices gravida dictum fusce placerat ultricies integer quis auctor elit sed vulputate mi sit.
+                                    Academic learning, wellbeing, life skills, and parent support available in one platform.
                                 </p>
                             </div>
                             <div className="feature-point">
-                                <h4 className="font-bold text-gray-900 mb-2 uppercase text-sm tracking-wide">Flexible Classes</h4>
+                                <h4 className="font-bold text-gray-900 mb-2 uppercase text-sm tracking-wide">Designed by Specialists</h4>
                                 <p className="text-sm text-gray-500 leading-relaxed">
-                                    Suspendisse ultrices gravida dictum fusce placerat ultricies integer quis auctor elit sed vulputate mi sit.
+                                    Created by educators, youth workers, behaviour mentors, and safeguarding experts.
+                                </p>
+                            </div>
+                            <div className="feature-point">
+                                <h4 className="font-bold text-gray-900 mb-2 uppercase text-sm tracking-wide">Flexible Learning</h4>
+                                <p className="text-sm text-gray-500 leading-relaxed">
+                                    Live tutoring, recorded webinars, and self-paced courses to fit your schedule.
+                                </p>
+                            </div>
+                            <div className="feature-point">
+                                <h4 className="font-bold text-gray-900 mb-2 uppercase text-sm tracking-wide">Parent-Friendly</h4>
+                                <p className="text-sm text-gray-500 leading-relaxed">
+                                    Guides, tools, and clear progress tracking for your child's development.
                                 </p>
                             </div>
                         </div>
 
                         <div className="features-button">
                             <Button href="/about">
-                                Load More
+                                Learn More
                             </Button>
                         </div>
                     </div>

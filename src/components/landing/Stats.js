@@ -298,22 +298,33 @@ const Stats = () => {
                             TESTIMONIAL
                         </span>
                         <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#191919] leading-tight">
-                            Creating A Community Of<br />Life Long Learners.
+                            What Our Learners Have to Say
                         </h2>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                         {[
-                            { name: 'Kathy Sullivan', role: 'CEO at Owden' },
-                            { name: 'Elsie Stroud', role: 'CEO at Edworks' },
-                            { name: 'Kathy Sullivan', role: 'CEO at Owden B' }
+                            { name: 'Sarah Mitchell', role: 'Parent', rating: 5, quote: 'Skill Share has been amazing for our family. The tutors are professional and caring, and my son\'s confidence has grown so much. The SEND resources have been invaluable.' },
+                            { name: 'James, Year 10', role: 'Student', rating: 5, quote: 'My tutor helped me understand maths in a way that finally made sense. I went from struggling to actually enjoying it! The study tips have really helped me stay organised.' },
+                            { name: 'Emma Thompson', role: 'Parent', rating: 5, quote: 'The parent hub is a lifesaver! I found practical advice on managing my daughter\'s anxiety and homework routines. It\'s great having expert support when you need it.' },
+                            { name: 'David Chen', role: 'Parent of Child with Dyslexia', rating: 5, quote: 'Finally, a platform that understands SEND needs. The tutors are trained and patient, and the resources help me support my child at home. Highly recommend!' },
+                            { name: 'Leah, Year 9', role: 'Student', rating: 5, quote: 'I love that I can learn at my own pace. The wellbeing courses have helped me manage stress during exams, and my tutor is always encouraging and understanding.' }
                         ].map((person, index) => (
                             <div key={index} className="testimonial-card bg-white/80 backdrop-blur-sm p-6 md:p-8 border-[1px] border-black rounded-2xl md:rounded-3xl relative">
                                 {/* Large quote mark */}
                                 <div className="absolute top-3 left-3 md:top-4 md:left-4 text-4xl md:text-6xl text-gray-200 font-serif leading-none">"</div>
                                 
-                                <p className="text-sm md:text-base text-gray-700 mb-6 md:mb-8 leading-relaxed relative z-10 pt-6 md:pt-8">
-                                    "Lorem ipsum dolor sit amet, elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Orcl nulla pellentesque dignissim enim. Amet consectetur adipiscing"
+                                {/* Star rating */}
+                                <div className="flex gap-1 mb-4 relative z-10 pt-6 md:pt-8">
+                                    {[...Array(person.rating)].map((_, i) => (
+                                        <svg key={i} className="w-5 h-5 text-yellow-400 fill-current" viewBox="0 0 20 20">
+                                            <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
+                                        </svg>
+                                    ))}
+                                </div>
+
+                                <p className="text-sm md:text-base text-gray-700 mb-6 md:mb-8 leading-relaxed relative z-10">
+                                    "{person.quote}"
                                 </p>
                                 
                                 <div>
